@@ -1,0 +1,175 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    padding: 25px 15px;
+    background-color: #4d5664;
+    color: white;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+
+/* School Management title */
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+
+/* Sidebar links */
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.sidebar nav a:hover {
+    background-color: #334155;
+}
+
+
+/* Sidebar logout */
+
+.sidebar-logout {
+    width: 100%;
+    margin-top: 40px;
+    padding: 10px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #ef4444;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+.container {
+    width: 90%;
+    margin: 40px auto;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.logout-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background:blue;
+    color:white;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th,
+.user-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.user-table th {
+    background-color: #f2f2f2;
+}
+
+.delete-btn {
+    padding: 6px 12px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: red;
+    color:white
+}
+.edit-btn {
+    padding: 6px 12px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: green;
+    color:white
+}
+
+.edit-form {
+    width: 400px;
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.edit-form h2 {
+    margin-top: 0;
+}
+
+.edit-form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 10px;
+}
+
+/* .edit-form button {
+    
+} */
+
+.edit-form .update-btn{
+    padding: 8px 15px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: green;
+    color:white
+}
+
+.edit-form .cancel-btn{
+    padding: 8px 15px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: red;
+    color:white
+}

@@ -1,0 +1,23 @@
+# Laravel
+schoolManagement/vendor/
+schoolManagement/.env
+
+# Laravel generated files
+schoolManagement/storage/logs/*
+schoolManagement/storage/framework/cache/*
+schoolManagement/storage/framework/sessions/*
+schoolManagement/storage/framework/views/*
+
+# React
+schoolFrontend/node_modules/
+schoolFrontend/dist/
+
+# Environment files
+*.env
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
