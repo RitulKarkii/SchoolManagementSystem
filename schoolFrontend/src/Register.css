@@ -1,7 +1,8 @@
 .registerContainer{
     /* border:1px solid black; */
     margin: 10% auto;
-    width:30%;
+    width:40%;
+    padding: 30px;
      border: 1px solid #ddd;
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -10,6 +11,7 @@
 .registerForm{
     display: flex;
     flex-direction: column;
+    gap: 15px;
 }
 
 .registerForm input{
@@ -49,4 +51,8 @@ select {
 select:focus {
     outline: none;
     border-color: #555;
+}
+
+.registerContainer button{
+    border-radius: 15px;
 }

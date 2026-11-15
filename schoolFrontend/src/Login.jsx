@@ -1,6 +1,7 @@
 import {useState} from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
+import { toast } from "react-toastify";
 
 function Login() {
     const [email,setEmail] = useState("");
@@ -17,6 +18,7 @@ function Login() {
         };
 
         try{
+            const token = localStorage.getItem("token");
             const response = await fetch(
                 "http://127.0.0.1:8000/api/login",
                 {
@@ -30,15 +32,18 @@ function Login() {
             );
             const data = await response.json();
             console.log(data);
-//             console.log("Response:", response);
-// console.log("Data:", data);
-// console.log("User:", data.user);
 
-           if(response.ok){
-            localStorage.setItem("user",JSON.stringify(data.user));
+
+           if (response.ok && data.token) {
+            localStorage.setItem("user", JSON.stringify(data.user));
             localStorage.setItem("token", data.token);
-            navigate("/dashboard");      
-           }
+            toast.success("Login Successfully!")
+
+            navigate("/dashboard");
+        } else {
+            console.log(data.message || "Login failed");
+            toast.error("Somthing Went wrong!");
+        }
            
         }catch(error){
             console.log(error);

@@ -15,10 +15,19 @@ Route::get('/user', function (Request $request) {
 Route::post("/register",[RegisterController::class,'register']);
 Route::post("/login",[LoginController::class,'login']);
 Route::get("/dashboard",[DashboardController::class,'dashboard']);
+Route::get("/teacherDashboard",[DashboardController::class,'teacher']);
 Route::get("/edit/{id}",[EditController::class,'edit']);
 Route::put("/update/{id}",[EditController::class,'update']);
 Route::delete("/delete/{id}",[EditController::class,'delete']);
 Route::post('/logout', [EditController::class, 'logout'])
     ->middleware('auth:sanctum');
+Route::post('/upload-image', [
+    DashboardController::class,
+    'uploadImage'
+]);
+
+Route::get('/profile/{id}',[DashboardController::class,'profile']);
+Route::post('/updateProfile/{id}', [DashboardController::class, 'updateProfile']);
+
 
 

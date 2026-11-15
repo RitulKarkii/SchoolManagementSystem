@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./Register.css";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 function Register() {
     const [name, setName] = useState("");
@@ -11,6 +12,8 @@ function Register() {
     const navigate = useNavigate();
     const loggedInUser = JSON.parse(localStorage.getItem("user"));
     const role = loggedInUser?.role;   
+    const token = localStorage.getItem("token");
+
 
 
     async function handleSubmit(e) {
@@ -24,6 +27,7 @@ function Register() {
         };
 
         try {
+            const token = localStorage.getItem("token");
             const response = await fetch(
                 "http://127.0.0.1:8000/api/register",
                 {
@@ -39,10 +43,16 @@ function Register() {
             const data = await response.json();
 
             console.log(data);
-            if(response.ok){
-           localStorage.setItem("user", JSON.stringify(data.user));
-                navigate("/login");
-            }
+            
+if (response.ok) {
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    toast.success("Registration successful!");
+
+    navigate("/login");
+} else {
+    toast.error(data.message || "Registration failed!");
+}
 
         } catch (error) {
             console.log(error);
@@ -74,7 +84,8 @@ function Register() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
-               {(role === "admin" || role === "super_admin") && (
+             
+{(role === "admin" || role === "super_admin") && token && (
     <select
         value={userRole}
         onChange={(e) => setRole(e.target.value)}
@@ -84,13 +95,11 @@ function Register() {
         <option value="admin">Admin</option>
         <option value="student">Student</option>
         <option value="Parent">Parent</option>
+        <option value="teacher">Teacher</option>
+
         <option value="Accountant">Accountant</option>
     </select>
 )}
-                
-               
-
-
                 <button type="submit">
                     Register
                 </button>
