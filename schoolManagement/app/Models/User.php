@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\Classes;
 
 class User extends Authenticatable
 {
@@ -23,7 +24,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role'
+        'role',
+        'classes_id'
     ];
 
     /**
@@ -48,4 +50,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function class()
+{
+    return $this->belongsTo(Classes::class, 'classes_id');
+}
+
+public function schoolClass()
+{
+    return $this->belongsTo(Classes::class, 'classes_id', 'id');
+}
 }

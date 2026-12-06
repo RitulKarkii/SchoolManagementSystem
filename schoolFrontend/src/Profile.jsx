@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useEffect } from "react";
+import DashboardLayout from "./layouts/DashboardLayout";
+
 
 function Profile(){
     const [image,setImage] = useState(null);
@@ -93,6 +95,7 @@ function Profile(){
 
     return(
         <>
+        <DashboardLayout>
         <div className="container mt-4">
             <h2>Upload Profile Image</h2>
 
@@ -150,6 +153,7 @@ function Profile(){
             </form>
         </div>
        )}
+       </DashboardLayout>   
         </>
     )
 }

@@ -20,6 +20,19 @@ class DashboardController extends Controller
         return response()->json($teacherdata);
     }
 
+    // public function delete($id){
+        
+    // }
+
+    public function student(){
+        $studentData = User::where("role","student")->with('schoolClass')
+        ->get();
+
+        return response()->json([
+            'data'=>$studentData,
+        ]);
+    }
+
     public function uploadImage(Request $request){
         $request->validate([
             'image'=>'required|image|mimes:jpg,jpeg,png,webp|max:2048',

@@ -13,6 +13,7 @@ class RegisterController extends Controller
             'name'=>'required',
             'email'=>'required',
             'password'=>'required',
+            // 'classes_id' => 'required|exists:classes,id',
             // 'role'=>'required|in:super_admin,admin,teacher,student,Parent,Accountant'
         ]);
 
@@ -35,6 +36,7 @@ class RegisterController extends Controller
             'email'=>$request->email,
             'password'=> Hash::make($request->password),
             'role'=>$role,
+            'classes_id' => $request->classes_id,
         ]);
         
         

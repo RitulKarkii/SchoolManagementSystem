@@ -4,8 +4,8 @@ import DashboardLayout from "./layouts/DashboardLayout";
 function Teacher(){
     const [teachers, setTeacher] = useState([]);
     const [editTeacher, setEditTeacher] = useState(null);
-    const isLoggedIn = JSON.parse(localStorage.getItem("user"));
-    const role = isLoggedIn?.user;
+     const loggedInUser = JSON.parse(localStorage.getItem("user"));
+    const role = loggedInUser?.role;
 
     async function getTeacher(){
         try{
@@ -50,6 +50,23 @@ function Teacher(){
     useEffect(()=>{
         getTeacher();
     },[]);
+
+    async function handleDelete(id){
+        try{
+            const response = await fetch(`http://127.0.0.1:8000/api/delete/${id}`,
+                {
+                    method:'DELETE'
+                }
+            );
+
+            const data = await response.json();
+            setTeacher(teachers.filter(teacher => teacher.id !==id));
+        }
+
+        catch(error){
+            console.log(error);
+        }
+    }
     return(
         <>
 
@@ -64,16 +81,19 @@ function Teacher(){
         <div className="container" style={{ marginLeft: "18%" }}>
             <h1>Teacher Dashboard</h1>
 
-        <div className="d-flex justify-content-end ">
+            {(role === "admin" || role === "super_admin") && (
+                <div className="d-flex justify-content-end ">
             <button className="btn-solid theme-primary mb-2">
                 <a className="fg-white text-decoration-none" href="/register">Add Teacher</a>
             </button>
         </div>
+            )}
+        
 
-       <table className="table table-striped"  data-bs-theme="dark">
+       <table className="table table-striped table-bordered">
             <thead>
                 <tr>
-                    <th>Id</th>
+                    {/* <th>Id</th> */}
                     <th>Name</th>
                     <th>Email</th>
                     <th>Role</th>
@@ -87,7 +107,7 @@ function Teacher(){
                
                     {teachers.map((teacher)=>
                     <tr key={teacher.id}>
-                        <td>{teacher.id}</td>
+                        {/* <td>{teacher.id}</td> */}
                         <td>{teacher.name}</td>
                         <td>{teacher.email}</td>
                         <td>{teacher.role}</td>
@@ -95,7 +115,8 @@ function Teacher(){
                            <td>
                             <div className="d-flex gap-2">
                                 <button className="btn-solid theme-success" onClick={()=>setEditTeacher(teacher)}>Edit</button>
-                                <button className="btn-solid theme-danger">Delete</button>
+                                <button onClick={()=>handleDelete(teacher.id)}
+                                 className="btn-solid theme-danger">Delete</button>
                             </div>
                         </td>
                         )}
@@ -109,7 +130,7 @@ function Teacher(){
         <div>
             
             {editTeacher && (
-                <form className="w-25">
+                <form className="w-25 modal fade show" tabIndex="-1">
 
                 <input type="text" className="form-control" value={editTeacher.name} 
                 onChange={(e)=>setEditTeacher({

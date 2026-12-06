@@ -70,15 +70,7 @@ function DashboardTemp(){
         }
     }
 
-    // useEffect(()=>{
-    //     fetch("http://127.0.0.1:8000/api/dashboard/1").then(response=>response.json())
-    //     .then(data=>{
-    //         setUser(data);
-    //     })
-    //     .catch(error=>{
-    //         console.log(error);
-    //     });
-    // },[]);
+   
 
     async function handleLogout(){
              const token = localStorage.getItem("token");
@@ -120,16 +112,16 @@ function DashboardTemp(){
         <div className="container ms-12" style={{marginLeft:"16%"}}>
     
         <div className="header ms-12">
-            <h1>Users</h1>
+            <h1>All Users</h1>
             <button className="logout-btn" onClick={handleLogout}>
                 Logout
             </button>
         </div>
 
-        <table className="user-table ms-12 table table-striped">
+        <table className="user-table ms-2 table table-striped table-bordered">
             <thead>
                 <tr>
-                    <th>Id</th>
+                    {/* <th>Id</th> */}
                     <th>Name</th>
                     <th>Email</th>
                     <th>Role</th>
@@ -144,7 +136,7 @@ function DashboardTemp(){
             <tbody>
                 {users.map((user) => (
                     <tr key={user.id}>
-                        <td>{user.id}</td>
+                        {/* <td>{user.id}</td> */}
                         <td>{user.name}</td>
                         <td>{user.email}</td>
                         <td>{user.role}</td>

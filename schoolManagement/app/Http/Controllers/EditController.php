@@ -18,11 +18,13 @@ class EditController extends Controller
          $request->validate([
             'name'=>'required',
             'email'=>'required',
-            "role"=>'required'
+            "role"=>'required',
+            'classes_id' => 'nullable|exists:classes,id'
          ]);
          $user->name = $request->name;
          $user->email = $request->email;
          $user->role = $request->role;
+         $user->classes_id = $request->classes_id;
          $user->save();
 
          return response()->json(['data'=>$user]);

@@ -39,7 +39,7 @@ function Login() {
             localStorage.setItem("token", data.token);
             toast.success("Login Successfully!")
 
-            navigate("/dashboard");
+            navigate("/");
         } else {
             console.log(data.message || "Login failed");
             toast.error("Somthing Went wrong!");
@@ -76,6 +76,10 @@ function Login() {
             <button type="submit">
                 Login
             </button>
+
+            <div>
+                Do Not Have any Account?<a href="/register">Click Here</a>
+            </div>
 
         </form>
 

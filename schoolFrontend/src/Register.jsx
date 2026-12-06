@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import "./Register.css";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -13,8 +13,27 @@ function Register() {
     const loggedInUser = JSON.parse(localStorage.getItem("user"));
     const role = loggedInUser?.role;   
     const token = localStorage.getItem("token");
+    // add classesId
+    const [classes, setClasses] = useState([]);
+    const [classesId, setClassesId] = useState("");
 
 
+
+    // classes DAta
+
+    async function getClasses(){
+        try{
+            const response = await fetch("http://127.0.0.1:8000/api/getData");
+            const result = await response.json();
+            setClasses(result.data);
+            console.log(result.data);
+        }
+        catch(error){
+            console.log(error);
+        }
+    }
+
+    useEffect(()=>{getClasses();},[]);
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -24,6 +43,7 @@ function Register() {
             email: email,
             password: password,
             role: userRole,
+            classes_id: classesId
         };
 
         try {
@@ -85,21 +105,39 @@ if (response.ok) {
                     onChange={(e) => setPassword(e.target.value)}
                 />
              
-{(role === "admin" || role === "super_admin") && token && (
-    <select
-        value={userRole}
-        onChange={(e) => setRole(e.target.value)}
-    >
-        <option value="">Select Role</option>
-        <option value="super_admin">Super Admin</option>
-        <option value="admin">Admin</option>
-        <option value="student">Student</option>
-        <option value="Parent">Parent</option>
-        <option value="teacher">Teacher</option>
+        {(role === "admin" || role === "super_admin") && token && (
+            <select
+                value={userRole}
+                onChange={(e) => setRole(e.target.value)}
+            >
+                <option value="">Select Role</option>
+                <option value="super_admin">Super Admin</option>
+                <option value="admin">Admin</option>
+                <option value="student">Student</option>
+                <option value="Parent">Parent</option>
+                <option value="teacher">Teacher</option>
 
-        <option value="Accountant">Accountant</option>
-    </select>
-)}
+                <option value="Accountant">Accountant</option>
+            </select>
+        )}
+
+        {(role === "admin" || role === "super_admin" || role === "student") && token && (
+            <div className="input-group">
+                <select className="border w-100"
+                    value={classesId}
+                    onChange={(e)=>setClassesId(e.target.value)}>
+                    <option value="">Select Class</option>
+                    {classes.map((item) => (
+                    <option key={item.id} value={item.id}>
+                        {item.className} - {item.section}
+                    </option>
+                    ))}
+                </select>
+            </div>
+        )}
+
+            
+
                 <button type="submit">
                     Register
                 </button>

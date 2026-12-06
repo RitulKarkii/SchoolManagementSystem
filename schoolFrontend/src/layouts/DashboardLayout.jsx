@@ -7,11 +7,13 @@ function DashboardLayout({ children }) {
 
             <Sidebar />
 
-            <div className=" p-6  ">
+            <div className="w-75">
                 {children}
             </div>
 
         </div>
+
+        
     );
 }
 
